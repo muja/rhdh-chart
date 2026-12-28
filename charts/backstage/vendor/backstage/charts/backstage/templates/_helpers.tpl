@@ -2,7 +2,8 @@
 Return the proper image name
 */}}
 {{- define "backstage.image" -}}
-{{ include "common.images.image" (dict "imageRoot" .Values.backstage.image "global" .Values.global) }}
+{{- $imageRoot := merge (dict "tag" (default .Chart.AppVersion .Values.backstage.image.tag)) .Values.backstage.image -}}
+{{ include "common.images.image" (dict "imageRoot" $imageRoot "global" .Values.global) }}
 {{- end -}}
 
 {{/*
@@ -47,9 +48,9 @@ Return the Postgres Database Secret Name
 */}}
 {{- define "backstage.postgresql.databaseSecretName" -}}
 {{- if ((((.Values).global).postgresql).auth).existingSecret }}
-    {{- tpl .Values.global.postgresql.auth.existingSecret $ -}}
+    {{- tpl .Values.global.postgresql.auth.existingSecret $ | required "global.postgresql.auth.existingSecret must render to a non-empty secret name" -}}
 {{- else if .Values.postgresql.auth.existingSecret }}
-    {{- tpl .Values.postgresql.auth.existingSecret $ -}}
+    {{- tpl .Values.postgresql.auth.existingSecret $ | required "postgresql.auth.existingSecret must render to a non-empty secret name" -}}
 {{- else -}}
     {{- default (include "backstage.postgresql.fullname" .) (tpl .Values.postgresql.auth.existingSecret $) -}}
 {{- end -}}
