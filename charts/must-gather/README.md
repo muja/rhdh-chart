@@ -10,7 +10,7 @@ A Helm chart for running the RHDH Must-Gather diagnostic tool on Kubernetes
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Red Hat |  | <https://redhat.com> |
 
@@ -162,4 +162,3 @@ The command removes all the Kubernetes resources associated with the chart and d
 | test.enabled | Enable the Helm test | bool | `true` |
 | test.image | Image for the test pod | object | `{"digest":"","pullPolicy":"","registry":"docker.io","repository":"bitnami/kubectl","tag":"latest"}` |
 | tolerations | Tolerations for pod scheduling | list | `[]` |
-
